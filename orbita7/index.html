@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Возьми управление орбитальной станцией, перераспредели энергию и восстанови связь с Землёй.">
+<meta name="theme-color" content="#101114">
+<title>Орбита-7 — аварийная смена</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="game.js?v=2" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+  <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="13"/><ellipse cx="21" cy="21" rx="20" ry="7" transform="rotate(-42 21 21)"/><circle class="planet" cx="21" cy="21" r="4"/><circle class="planet" cx="8" cy="9" r="2"/></svg><div><strong>ОРБИТА<span>–7</span></strong><small>ПУЛЬТ УПРАВЛЕНИЯ</small></div></div>
+  <div id="topStatus" class="top-status"><i></i><span>Связь потеряна</span></div>
+  <div class="top-actions"><button class="quiet" id="sound" aria-pressed="false" aria-label="Включить звук" title="Включить звук">♩</button><button class="quiet" id="help">Инструктаж</button></div>
+  </div>
+  <dl class="mobile-hud" id="mobileHud" hidden aria-label="Текущая телеметрия">
+    <div><dt>Радиотень</dt><dd id="hudTime">08:00</dd></div>
+    <div><dt>Энергия, кВт</dt><dd id="hudPower">35 / 45</dd></div>
+    <div><dt>Кислород</dt><dd id="hudAir">88%</dd></div>
+    <div><dt>Сигнал</dt><dd id="hudSignal">0%</dd></div>
+  </dl>
+</header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow"><span></span> АВАРИЙНАЯ СМЕНА</p><h1>Космическая станция<br class="desk"> <em>без связи.</em></h1><p class="lede">После сбоя станция потеряла часть мощности. Сохрани кислород для экипажа и восстанови связь с Землёй.</p></div>
+    <div class="timer"><span>ДО УХОДА В РАДИОТЕНЬ</span><strong id="clock">08:00</strong><small id="clockLabel">Отсчёт начнётся с запуском</small></div>
+  </section>
+  <div class="layout">
+    <section class="viewport card" id="station" aria-label="Станция">
+      <div class="panel-head"><div class="section-label"><b>01</b> ОБЗОР СТАНЦИИ</div><div class="segments" aria-label="Режим обзора"><button data-view="outside" aria-pressed="true">Корпус</button><button data-view="cross" aria-pressed="false">Разрез</button></div></div>
+      <div class="scene" id="scene">
+        <div class="scene-art"></div><div class="grid"></div><div class="cross-back"></div>
+        <div class="locator" aria-hidden="true"><i></i> ORBITA-7 <span> / </span> LEO</div>
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="wiring" aria-hidden="true"></div>
+        <button class="node" data-module="reactor" aria-label="Энергоблок" style="--x:30%;--y:45%;--cut:15%"><b>01</b><span>Энергоблок</span></button>
+        <button class="node" data-module="life" aria-label="Жилой модуль" style="--x:48%;--y:43%;--cut:38%"><b>02</b><span>Жилой модуль</span></button>
+        <button class="node" data-module="lab" aria-label="Лаборатория" style="--x:65%;--y:46%;--cut:62%"><b>03</b><span>Лаборатория</span></button>
+        <button class="node alarm" data-module="relay" aria-label="Антенна" style="--x:90%;--y:46%;--cut:85%"><b>04</b><span>Антенна</span></button>
+        <div class="scene-footer"><span>Нажми на узел для управления</span><span class="coordinates">51.6° INC &nbsp;·&nbsp; 408 KM</span></div>
+      </div>
+      <div class="module-nav" aria-label="Отсеки">
+        <button data-module="reactor"><b aria-hidden="true">01</b><span>Энергоблок</span></button><button data-module="life"><b aria-hidden="true">02</b><span>Жилой модуль</span></button><button data-module="lab"><b aria-hidden="true">03</b><span>Лаборатория</span></button><button data-module="relay"><b aria-hidden="true">04</b><span>Антенна</span></button>
+      </div>
+    </section>
+    <aside class="right">
+      <section class="card mission" aria-label="Цели смены">
+        <div class="panel-head"><div class="section-label"><b>02</b> ЦЕЛИ СМЕНЫ</div><div id="count" class="chip">0 / 3</div></div>
+        <div class="mission-body">
+          <div class="launch-strip">
+            <div class="scenario" aria-label="Сценарий"><button data-mode="normal" aria-pressed="true">Стандарт</button><button data-mode="storm" aria-pressed="false">Шторм</button></div>
+            <button id="start" class="primary"><span class="play" aria-hidden="true"></span><span>Начать смену</span></button>
+          </div>
+          <ol class="goals">
+            <li data-goal="energy"><i></i><div><strong>Стабилизировать питание</strong><small>Подключить резервный контур</small></div></li>
+            <li data-goal="air"><i></i><div><strong>Защитить экипаж</strong><small>Подать ≥ 25 кВт на кислород</small></div></li>
+            <li data-goal="radio"><i></i><div><strong>Передать сигнал на Землю</strong><small>Запитать и настроить антенну</small></div></li>
+          </ol>
+          <button id="reset" class="text-btn" hidden>Начать заново</button>
+        </div>
+      </section>
+      <section class="card telemetry" aria-label="Телеметрия">
+        <div class="panel-head"><div class="section-label"><b>03</b> ТЕЛЕМЕТРИЯ</div></div>
+        <div class="meters">
+          <div class="meter"><div><span>ЭНЕРГИЯ</span><strong id="energyText">35 / 45 <small>кВт</small></strong></div><div class="track"><i id="energyBar" style="width:78%"></i></div></div>
+          <div class="meter"><div><span>КИСЛОРОД</span><strong id="airText">88%</strong></div><div class="track"><i id="airBar" style="width:88%"></i></div></div>
+          <div class="meter"><div><span>РАДИОСИГНАЛ</span><strong id="radioText">0%</strong></div><div class="track"><i id="radioBar" style="width:0%"></i></div></div>
+        </div>
+      </section>
+    </aside>
+    <section class="card console" id="console" aria-label="Управление отсеком">
+      <div class="panel-head"><div class="section-label"><b>04</b> УПРАВЛЕНИЕ ОТСЕКОМ</div><span id="moduleTag" class="chip">ЭНЕРГОБЛОК</span><button class="quiet map-return" id="backToStation">К схеме</button></div>
+      <div id="controls" class="console-body"></div>
+    </section>
+    <section class="card journal" aria-label="Журнал смены">
+      <div class="panel-head"><div class="section-label"><b>05</b> ЖУРНАЛ СМЕНЫ</div><button id="logOpen" class="text-btn">Весь журнал</button></div>
+      <ul id="latest" class="events" aria-live="polite"></ul>
+    </section>
+  </div>
+  <footer><span>ОРБИТА–7</span><span>Учебная симуляция · Условные параметры станции</span></footer>
+</main>
+<dialog id="dialog"><div class="dialog-wrap"><form method="dialog"><button class="quiet close" aria-label="Закрыть">×</button></form><div id="dialogBody"></div></div></dialog>
+<div id="announcement" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
